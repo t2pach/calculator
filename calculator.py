@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Сайт-калькулятор: сложение, вычитание, умножение и деление двух чисел."""
 
+import os
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 
 
-HOST = "127.0.0.1"
-PORT = 8765
+HOST = "0.0.0.0"
+PORT = int(os.environ.get("PORT", "8765"))
 
 
 def fmt(value):
